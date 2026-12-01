@@ -1380,7 +1380,8 @@ function introScene(){
   </g>
   <g fill="#E8505B">${[0, 1, 2].map(i => `<path class="heart" style="animation-delay:${(-i * .55).toFixed(2)}s" d="M${8 - i * 8} ${118 - i * 6} c-3 -4 -9 -1 -6 4 l6 6 6 -6 c3 -5 -3 -8 -6 -4 z"/>`).join("")}</g>
   </g></g>`;
-  const walkers = baby;
+  // abertura principal: os três viajantes e o panda (o bebê com a plaquinha fica guardado em "baby", sem uso)
+  const walkers = panda + TRAVELERS_DETAILED.map((o, i) => `<g class="walker"><g transform="translate(${230 - i * 118} 373) scale(1.12)"><g class="bob" style="animation-delay:${(-i * .09).toFixed(2)}s">${traveler(o)}</g></g></g>`).join("");
   return `<defs><linearGradient id="isky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FCE7C4"/><stop offset=".55" stop-color="#F8C27E"/><stop offset="1" stop-color="#F09A62"/></linearGradient></defs>
     <rect width="400" height="720" fill="url(#isky)"/>
     <circle cx="300" cy="360" r="70" fill="#FFDD8F" opacity=".9"/>
