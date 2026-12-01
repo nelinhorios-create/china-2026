@@ -1,5 +1,5 @@
 // Service worker: guarda o app e as fotos para abrir sem internet e mostra as notificações.
-const VERSION = "c26-v1";
+const VERSION = "c26-v2";
 const SHELL = ["./", "index.html", "config.js", "manifest.webmanifest", "icon-192.png", "icon-512.png",
   "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"];
 
@@ -14,9 +14,9 @@ self.addEventListener("fetch", e => {
   if(req.method !== "GET") return;
   // Supabase (dados e login) sempre pela rede; o app guarda a própria cópia dos dados
   if(url.hostname.endsWith("supabase.co") || url.hostname.endsWith("supabase.in")) return;
-  // páginas e config: rede primeiro (pega a versão nova), cópia se estiver sem internet
+  // páginas e config: rede primeiro, sem o cache do navegador (o GitHub Pages guarda por 10 min), cópia se estiver sem internet
   if(req.mode === "navigate" || url.pathname.endsWith("config.js") || url.pathname.endsWith("index.html")){
-    e.respondWith(fetch(req).then(r => { const c = r.clone(); caches.open(VERSION).then(x => x.put(req, c)); return r; })
+    e.respondWith(fetch(req.url, {cache:"no-cache", credentials:"same-origin"}).then(r => { const c = r.clone(); caches.open(VERSION).then(x => x.put(req, c)); return r; })
       .catch(() => caches.match(req).then(r => r || caches.match("index.html"))));
     return;
   }
