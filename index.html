@@ -303,6 +303,18 @@ body{margin:0}
 #intro .pleg{transform-box:fill-box;transform-origin:50% 8%;animation:swing .3s ease-in-out infinite alternate}
 #intro .pleg.b{animation-delay:-.3s}
 @keyframes chase{from{transform:translateX(-380px)}to{transform:translateX(250px)}}
+/* bebê engatinhando com a plaquinha */
+#intro .baby{animation:crawl 4.6s linear forwards}
+#intro .bbob{animation:bob .32s ease-in-out infinite alternate}
+#intro .limb{transform-box:fill-box;transform-origin:50% 6%;animation:crawlLimb .64s ease-in-out infinite alternate}
+#intro .limb.b{animation-delay:-.64s}
+#intro .sign{transform-box:fill-box;transform-origin:50% 100%;animation:wobble .64s ease-in-out infinite alternate}
+#intro .heart{animation:heartUp 1.6s ease-out infinite}
+@keyframes crawl{from{transform:translateX(-300px)}to{transform:translateX(420px)}}
+@keyframes crawlLimb{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+@keyframes wobble{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes heartUp{0%{transform:translate(0,0) scale(.4);opacity:0}25%{opacity:1}100%{transform:translate(-14px,-46px) scale(1.1);opacity:0}}
+@media (prefers-reduced-motion:reduce){#intro .baby{transform:translateX(60px)}}
 @keyframes bob{to{transform:translateY(-4px)}}
 @keyframes swing{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -1333,7 +1345,42 @@ function introScene(){
     <circle cx="26" cy="77" r="3.4" fill="#F3A4A4" opacity=".6"/><circle cx="56" cy="77" r="3.4" fill="#F3A4A4" opacity=".6"/>
     <path d="M9 64 l-7 -2 M10 72 l-7 1 M12 56 l-6 -5" stroke="#B3362A" stroke-width="2.2" stroke-linecap="round"/>
   </g></g></g>`;
-  const walkers = panda + TRAVELERS_DETAILED.map((o, i) => `<g class="walker"><g transform="translate(${230 - i * 118} 373) scale(1.12)"><g class="bob" style="animation-delay:${(-i * .09).toFixed(2)}s">${traveler(o)}</g></g></g>`).join("");
+  // bebê engatinhando (de perfil, virado para a direita), segurando a plaquinha; macacão vermelho com botões dourados
+  // coordenadas do bebê: chão em y=170; a plaquinha fica no alto, presa num palitinho na mão de trás
+  const skin = "#F6D3B8", sk2 = "#E9B596", suit = "#D7322B", gold = "#F2C14E", ink = "#2A2320";
+  // 4 membros: as duas pernas (joelho no chão), um braço apoiado no chão e o outro segurando a plaquinha
+  const suitDk = "#B02720";
+  const leg = (x, c, cls) => `<g class="limb${cls}"><path d="M${x} 128 L${x - 2} 158 L${x - 20} 160" stroke="${c}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/><ellipse cx="${x - 24}" cy="159" rx="6" ry="4.5" fill="${skin}"/></g>`;
+  const baby = `<g class="baby"><g transform="translate(0 380) scale(1.05)"><g class="bbob">
+    ${leg(46, suitDk, " b")}
+    <ellipse cx="40" cy="125" rx="16" ry="15" fill="#FFFFFF" stroke="#E7DED4" stroke-width="1.5"/>
+    <path d="M26 120 Q40 113 54 118" stroke="#E7DED4" stroke-width="1.5" fill="none"/>
+    <ellipse cx="64" cy="120" rx="25" ry="16" fill="${suit}"/>
+    <path d="M54 106 Q65 102 76 107" stroke="${gold}" stroke-width="2.3" fill="none"/>
+    ${[58, 67, 76].map(x => `<path d="M${x} 111 v12" stroke="${gold}" stroke-width="2.2" stroke-linecap="round"/>`).join("")}
+    ${leg(52, suit, "")}
+    <g class="limb b"><path d="M84 118 L90 159" stroke="${suit}" stroke-width="10" stroke-linecap="round" fill="none"/><ellipse cx="92" cy="162" rx="6.5" ry="4.5" fill="${skin}"/></g>
+    <g class="sign">
+      <path d="M74 110 Q72 98 76 89" stroke="${suitDk}" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="77" cy="86" r="5" fill="${skin}"/>
+      <rect x="75" y="20" width="4" height="70" rx="2" fill="#B07A45"/>
+      <g transform="rotate(-4 77 18)"><rect x="18" y="-24" width="118" height="46" rx="7" fill="#FFF8EC" stroke="#B3362A" stroke-width="3"/>
+      <text x="77" y="-5" text-anchor="middle" font-family="Bricolage Grotesque,system-ui,sans-serif" font-weight="800" font-size="15" fill="#B3362A">Titia,</text>
+      <text x="77" y="14" text-anchor="middle" font-family="Bricolage Grotesque,system-ui,sans-serif" font-weight="800" font-size="15" fill="#B3362A">tô vindo aí!</text></g>
+    </g>
+    <circle cx="108" cy="96" r="25" fill="${skin}"/>
+    <ellipse cx="97" cy="98" rx="5" ry="6.5" fill="${sk2}"/>
+    <path d="M100 73 Q106 64 114 70 Q110 66 106 70 Q104 74 108 75" stroke="${ink}" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <path d="M90 82 Q100 70 116 72 Q126 76 130 88 Q118 78 104 80 Q96 81 90 82 Z" fill="#8B5E3C" opacity=".85"/>
+    <circle cx="118" cy="93" r="3.2" fill="${ink}"/><circle cx="119.2" cy="91.8" r="1" fill="#fff"/>
+    <path d="M113 87 Q118 84.5 123 86.5" stroke="${ink}" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+    <circle cx="128" cy="99" r="2.6" fill="${sk2}"/>
+    <path d="M114 106 Q122 115 130 105 Q122 108 114 106 Z" fill="#B84040"/><path d="M119 108.5 Q122 112 125 108.6" fill="#F29C9C"/>
+    <rect x="120" y="105.5" width="3" height="2.6" rx=".8" fill="#fff"/>
+    <circle cx="112" cy="105" r="4.5" fill="#F3A0A0" opacity=".55"/>
+  </g>
+  <g fill="#E8505B">${[0, 1, 2].map(i => `<path class="heart" style="animation-delay:${(-i * .55).toFixed(2)}s" d="M${8 - i * 8} ${118 - i * 6} c-3 -4 -9 -1 -6 4 l6 6 6 -6 c3 -5 -3 -8 -6 -4 z"/>`).join("")}</g>
+  </g></g>`;
+  const walkers = baby;
   return `<defs><linearGradient id="isky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FCE7C4"/><stop offset=".55" stop-color="#F8C27E"/><stop offset="1" stop-color="#F09A62"/></linearGradient></defs>
     <rect width="400" height="720" fill="url(#isky)"/>
     <circle cx="300" cy="360" r="70" fill="#FFDD8F" opacity=".9"/>
